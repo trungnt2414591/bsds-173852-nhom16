@@ -29,7 +29,7 @@ Nghiên cứu sử dụng dữ liệu NHANES để ước lượng tỷ lệ ng�
 
 **Quần thể**
 
-Người trưởng thành từ 20 tuổi trở lên tham gia khảo sát NHANES trong chu kỳ nghiên cứu.
+Người trưởng thành từ 18 tuổi trở lên tham gia khảo sát NHANES trong chu kỳ nghiên cứu.
 
 Tiêu chí lựa chọn:
 
@@ -41,7 +41,7 @@ Tiêu chí loại trừ:
 
 - Không có kết quả HbA1c.
 - Bản ghi trùng lặp hoặc không hợp lệ.
-- Phụ nữ mang thai đã được xác định trong dữ liệu.
+- Không có loại trừ thai kỳ trong mẫu chính; chỉ phân tích độ nhạy loại thai kỳ xác định (RIDEXPRG = 1).
 
 **Can thiệp hoặc phơi nhiễm**
 
@@ -62,23 +62,13 @@ Có thể so sánh tỷ lệ giữa các nhóm tuổi và giới tính.
 - Tỷ lệ người có HbA1c từ 6,5% trở lên.
 - Tỷ lệ người có HbA1c ở ngưỡng tiền đái tháo đường.
 - Khoảng tin cậy 95% của các tỷ lệ.
-- Phân bố HbA1c theo nhóm tuổi và giới tính.
+- Phân bố HbA1c theo nhóm tuổi, giới tính và BMI.
 
-**Câu hỏi nghiên cứu chính**
+**Câu hỏi nghiên cứu**
 
-Tỷ lệ người trưởng thành từ 18 tuổi trở lên có chỉ số HbA1c ≥ 6,5% trong quần thể dân sự không sống trong các cơ sở tập trung tại Hoa Kỳ, dựa trên dữ liệu NHANES 2017–2018, là bao nhiêu và khoảng tin cậy 95% của tỷ lệ này như thế nào?
-
-**Câu hỏi nghiên cứu phụ**
-
-Tỷ lệ đạt ngưỡng HbA1c ≥ 6,5% có khác biệt theo nhóm tuổi, giới tính và chỉ số khối cơ thể BMI hay không?
+Tỷ lệ người trưởng thành có HbA1c từ 6,5% trở lên trong quần thể nghiên cứu là bao nhiêu và khoảng tin cậy 95% của tỷ lệ này như thế nào?
 
 ## Giả thuyết và tác động
-
-**Giả thuyết thống kê**
-- H0: Tỷ lệ đạt ngưỡng HbA1c ≥ 6,5% bằng nhau giữa các nhóm của từng biến phân nhóm.
-- Ha: Có ít nhất một nhóm có tỷ lệ khác biệt.
-
-Mục tiêu chính là ước lượng tỷ lệ, không bắt buộc đặt giả thuyết kiểm định. Các giả thuyết trên áp dụng riêng cho phân tích phụ.
 
 **Giả thuyết H0 và Ha**
 
@@ -102,3 +92,8 @@ Mục tiêu độ chính xác đề xuất: sai số biên không vượt quá 2
 - Minh họa ứng dụng thống kê trong phân tích dữ liệu y sinh.
 
 Kết quả không thay thế chẩn đoán lâm sàng và không được suy diễn quan hệ nhân quả.
+
+**Phạm vi và giả thuyết bổ sung:** Quần thể đích là dân số dân sự không sống trong cơ sở tập trung ở Hoa Kỳ, chu kỳ 2017–2018; mẫu chính người ≥18 tuổi có HbA1c hợp lệ và trọng số MEC dương. Phân tích phụ tuổi, giới, BMI: H0 tỷ lệ bằng nhau trong các nhóm của mỗi biến, Ha ít nhất một nhóm khác biệt. Không có dữ liệu để suy luận nhân quả.
+
+
+
