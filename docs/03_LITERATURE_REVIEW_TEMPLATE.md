@@ -57,7 +57,7 @@ Các nội dung do AI hỗ trợ phải được nhóm đối chiếu với tài
 
 **Cơ sở khoa học**
 
-HbA1c hình thành thông qua quá trình glycat hóa hemoglobin. Chỉ số phản ánh mức đường huyết trong khoảng 2–3 tháng trước xét nghiệm.
+HbA1c hình thành thông qua quá trình glycat hóa hemoglobin. Chỉ số phản ánh mức đường huyết trong khoảng 2-3 tháng trước xét nghiệm.
 
 Các ngưỡng phân loại sử dụng trong nghiên cứu:
 
@@ -74,8 +74,8 @@ HbA1c có ưu điểm là không yêu cầu nhịn ăn, nhưng có thể chịu 
 | Tác giả/Năm | Thiết kế | Cỡ mẫu | Phương pháp | Kết quả chính | Hạn chế | DOI hoặc nguồn |
 |---|---|---|---|---|---|---|
 | Selvin và cộng sự, 2014 | Nghiên cứu cắt ngang qua nhiều chu kỳ NHANES | Cần đối chiếu toàn văn | Phân loại theo HbA1c và tiền sử chẩn đoán | Sử dụng ngưỡng HbA1c 6,5% để xác định trường hợp chưa được chẩn đoán | Phụ thuộc định nghĩa bệnh và đặc điểm xét nghiệm | 10.7326/M13-2411 |
-| Menke và cộng sự, 2015 | Khảo sát cắt ngang đại diện quần thể | 2781 người giai đoạn 2011–2012 | HbA1c kết hợp glucose và tiền sử bệnh | Tỷ lệ đái tháo đường chung 14,3%, KTC 95%: 12,2–16,8%, theo định nghĩa kết hợp nhiều tiêu chí | Không tương đương tỷ lệ chỉ dựa trên HbA1c | 10.1001/jama.2015.10029 |
-| CDC/NCHS, NHANES 2017–2018 | Khảo sát sức khỏe quốc gia | 6401 bản ghi GHB_J | Xét nghiệm HbA1c | 6045 kết quả hợp lệ, 356 kết quả thiếu | Cần lọc đối tượng và áp dụng trọng số | GHB_J Codebook |
+| Menke và cộng sự, 2015 | Khảo sát cắt ngang đại diện quần thể | 2781 người giai đoạn 2011-2012 | HbA1c kết hợp glucose và tiền sử bệnh | Tỷ lệ đái tháo đường chung 14,3%, KTC 95%: 12,2-16,8%, theo định nghĩa kết hợp nhiều tiêu chí | Không tương đương tỷ lệ chỉ dựa trên HbA1c | 10.1001/jama.2015.10029 |
+| CDC/NCHS, NHANES 2017-2018 | Khảo sát sức khỏe quốc gia | 6401 bản ghi GHB_J | Xét nghiệm HbA1c | 6045 kết quả hợp lệ, 356 kết quả thiếu | Cần lọc đối tượng và áp dụng trọng số | GHB_J Codebook |
 
 **Khoảng trống**
 
@@ -85,13 +85,13 @@ Dự án tập trung vào việc xây dựng một quy trình phân tích có th
 
 ## Tài liệu tham khảo
 
-1. Selvin E, Parrinello CM, Sacks DB, Coresh J. Trends in prevalence and control of diabetes in the United States, 1988–1994 and 1999–2010. Ann Intern Med. 2014;160(8):517–525.
+1. Selvin E, Parrinello CM, Sacks DB, Coresh J. Trends in prevalence and control of diabetes in the United States, 1988-1994 and 1999-2010. Ann Intern Med. 2014;160(8):517-525.
    https://doi.org/10.7326/M13-2411
 
-2. Menke A, Casagrande S, Geiss L, Cowie CC. Prevalence of and Trends in Diabetes Among Adults in the United States, 1988–2012. JAMA. 2015;314(10):1021–1029.
+2. Menke A, Casagrande S, Geiss L, Cowie CC. Prevalence of and Trends in Diabetes Among Adults in the United States, 1988-2012. JAMA. 2015;314(10):1021-1029.
    https://doi.org/10.1001/jama.2015.10029
 
-3. CDC/NCHS. NHANES 2017–2018 Glycohemoglobin.
+3. CDC/NCHS. NHANES 2017-2018 Glycohemoglobin.
    https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GHB_J.htm
 
 4. CDC/NCHS. NHANES Weighting Module.
