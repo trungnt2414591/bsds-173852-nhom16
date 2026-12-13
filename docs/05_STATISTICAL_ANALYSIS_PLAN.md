@@ -5,7 +5,7 @@
 
 Nghiên cứu cắt ngang, sử dụng dữ liệu thứ cấp NHANES.
 
-Đối tượng: Người trưởng thành từ 20 tuổi trở lên có kết quả HbA1c hợp lệ.
+Đối tượng: Người trưởng thành từ 18 tuổi trở lên có kết quả HbA1c hợp lệ.
 
 ## 2. Mục tiêu phân tích
 
@@ -40,7 +40,7 @@ Quy ước:
 
 Nhóm tuổi:
 
-- 20–39 tuổi.
+- 18–39 tuổi.
 - 40–59 tuổi.
 - Từ 60 tuổi trở lên.
 
@@ -113,7 +113,7 @@ Sử dụng:
 - SDMVSTRA: tầng lấy mẫu.
 - SDMVPSU: cụm lấy mẫu.
 
-Sử dụng thư viện survey trong R để xây dựng thiết kế khảo sát và tính tỷ lệ.
+Sử dụng Python, tuyến tính hóa Taylor theo tầng và PSU; giữ toàn bộ MEC trọng số dương, đánh dấu miền nghiên cứu.
 
 Khoảng tin cậy 95% được tính bằng phương pháp phù hợp với thiết kế khảo sát phức tạp, có xét đến tầng, cụm và bậc tự do.
 
@@ -124,7 +124,7 @@ So sánh tỷ lệ theo:
 - Nhóm tuổi.
 - Giới tính.
 
-Sử dụng kiểm định Rao–Scott khi phù hợp với thiết kế khảo sát.
+Bản triển khai dùng kiểm định Wald thiết kế (không phải Rao-Scott), với tương phản tỷ lệ nhóm và hiệp phương sai Taylor; bỏ qua nếu ô quá ít ca/không ca (<10), ma trận suy biến hoặc bậc tự do không đủ.
 
 Mức ý nghĩa thống kê: alpha = 0,05.
 
@@ -145,8 +145,8 @@ Bảng kết quả chính:
 | Toàn bộ | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
 | Nam | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
 | Nữ | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
-| 20–39 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
-| 40–59 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| 18-39 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| 40-59 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
 | ≥ 60 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
 
 Biểu đồ:
@@ -159,10 +159,20 @@ Biểu đồ:
 
 ## 11. Phần mềm
 
-R, R Markdown, survey, dplyr và ggplot2.
+Python, Jupyter, pandas, numpy, scipy, statsmodels và matplotlib.
 
 ## 12. Nguyên tắc diễn giải
 
 Kết quả phản ánh tỷ lệ đạt ngưỡng HbA1c trong quần thể nghiên cứu.
 
 Không sử dụng kết quả như chẩn đoán xác định cho từng cá nhân hoặc kết luận về tỷ lệ đái tháo đường tại Việt Nam.
+
+## 13. Bổ sung kế hoạch cỡ mẫu, độ nhạy và phương sai
+
+- Với p kỳ vọng 0,10 (giả định lập kế hoạch), d = 0,02, alpha = 0,05: n = ceil(1,96² × 0,10 × 0,90 / 0,02²) = 865 theo lấy mẫu ngẫu nhiên đơn. DEFF giả định 2 và thiếu dữ liệu 10%: n = 1.921. Đây không phải cỡ mẫu thực tế NHANES. Tính DEFF và n hiệu dụng từ phương sai thực tế. Mục tiêu chính là độ chính xác, không kiểm định một tỷ lệ giả định.
+- Kiểm định phụ: alpha 0,05, power mục tiêu 80%. Ví dụ thiết kế ngẫu nhiên đơn hai nhóm tỷ lệ 10% và 15%, phân bổ cân bằng, kiểm định hai phía, cần xấp xỉ 681 người mỗi nhóm; cần điều chỉnh theo DEFF và phân bổ thực tế. Không tuyên bố đạt power từ ví dụ này.
+- BMI: BMXBMI, kg/m²; các mốc 18,5/23/25/30 nhằm tái lập slide nhóm, là phân nhóm mô tả, không áp dụng mốc 23 như chuẩn chung dân số Hoa Kỳ; nhóm cần xác nhận lý do lựa chọn. BMI thiếu không loại khỏi mẫu chính. DIQ010: 1 có, 2 không, 3 borderline (không tính đã chẩn đoán); 7/9/thiếu không xác định. So sánh HbA1c đơn thuần và kết hợp trên cùng miền có DIQ hợp lệ.
+- Phương sai Taylor: với tỷ lệ p, tổng trọng số W trong miền, tuyến tính hóa z_i = w_i I(miền)(y_i-p)/W. Tổng z theo PSU, phương sai là tổng theo tầng của m/(m-1) × tổng bình phương độ lệch tổng PSU so với trung bình tầng. CI logit dùng phân phối t, df = số PSU có quan sát miền trừ số tầng có quan sát miền. Không báo CI logit nếu p=0/1 hoặc df không đủ. Tỷ lệ thô dùng Wilson, không dùng suy rộng quần thể.
+- Phân tích độ nhạy: mốc 20/30 tuổi, loại thai kỳ xác định, kết cục kết hợp DIQ010; mẫu chính giữ thai kỳ, không gán thiếu thai kỳ là không mang thai. Đánh giá thiếu HbA1c theo tuổi/giới; chưa khẳng định cơ chế thiếu. Các kiểm định nhóm mang tính thăm dò, không suy luận nhân quả.
+- Nguồn thiết kế: https://wwwn.cdc.gov/nchs/NHANES/tutorials/VarianceEstimation.aspx . Các bổ sung được thực hiện sau khi nhóm đã trình bày slide; ghi rõ là sửa đổi SAP, không giả định đã đăng ký trước.
+
