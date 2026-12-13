@@ -57,7 +57,7 @@ Không yêu cầu HbA1c phải có phân phối chuẩn để tính tỷ lệ nh
 
 **Hiệu chuẩn**
 
-Không áp dụng — nghiên cứu không xây dựng mô hình dự báo xác suất.
+Không áp dụng - nghiên cứu không xây dựng mô hình dự báo xác suất.
 
 **Hệ quả của sai lầm**
 
@@ -89,3 +89,8 @@ Vì vậy, kết quả nghiên cứu cần được diễn giải theo đúng đ
 Phương pháp được xem là phù hợp khi quy trình phân tích có thể tái lập, tỷ lệ được tính đúng theo thiết kế khảo sát và độ bất định được trình bày đầy đủ.
 
 Trạng thái: Chờ hoàn thiện kết quả phân tích thực tế.
+
+## Đối chiếu kết quả nhóm đã báo cáo (chưa xác minh)
+
+Slide 13: n=5.261, x=746, tỷ lệ thô 14,18%, tỷ lệ có trọng số 9,91%, KTC 95% 8,86-11,08%. Chênh lệch mô tả 4,27 điểm phần trăm. Slide 14-16: tỷ lệ theo tuổi/giới/BMI và kết hợp DIQ010. Đây là kết quả nhóm báo cáo, chưa phải đầu ra của mã mới. Sau khi chạy, lấy số liệu từ reports/tables/prevalence.csv và group_tests.csv, kiểm tra sai lệch và cập nhật slide/report. KTC logit không nhất thiết trùng phương pháp slide. Không suy ra chẩn đoán cá nhân hoặc nguyên nhân điều trị từ dữ liệu cắt ngang.
+
