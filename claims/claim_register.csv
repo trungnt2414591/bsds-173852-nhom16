@@ -1,1 +1,9 @@
-claim_id,claim,evidence_path,effect_or_ci_or_level,p_value,author,reviewer
+Mã	Tuyên bố khoa học	Nguồn bằng chứng
+C001	HbA1c phản ánh mức đường huyết trung bình trong 2–3 tháng	Tài liệu chuyên môn
+C002	HbA1c ≥ 6,5% là ngưỡng chẩn đoán đái tháo đường	ADA
+C003	HbA1c từ 5,7% đến dưới 6,5% thuộc ngưỡng tiền đái tháo đường	ADA
+C004	Tỷ lệ dữ liệu thiếu HbA1c	NHANES
+C005	Tỷ lệ người đạt ngưỡng đái tháo đường	Kết quả phân tích notebook
+C006	Khoảng tin cậy 95% của tỷ lệ ước lượng	Kết quả tính toán
+C007	Sự khác biệt về tỷ lệ theo nhóm tuổi	Kết quả phân tích
+C008	Sự khác biệt về tỷ lệ theo giới tính	Kết quả phân tích
