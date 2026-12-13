@@ -1,47 +1,104 @@
+
 # 04. Kế hoạch tái lập
 
-> Ví dụ đã điền: [04_REPRODUCIBILITY_PLAN_TEMPLATE.md](https://github.com/fossbk-spec/bsds-project-template/blob/example/docs/04_REPRODUCIBILITY_PLAN_TEMPLATE.md)
-
-| Mục đích | Bảo đảm người khác chạy lại được từ dữ liệu thô |
+| Nội dung | Thông tin |
 |---|---|
 | Chuẩn đầu ra | CLO6 |
-| Hạn | Kế hoạch M2; cập nhật M3 |
-
-Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Không áp dụng — <lý do>`.
+| Mục tiêu | Đảm bảo nghiên cứu có thể chạy lại từ dữ liệu gốc |
 
 ## Quản lý
 
-**Quy ước nhánh và commit** (theo CONTRIBUTING hoặc quy ước riêng)
+**Quy ước nhánh và commit**
 
-[ĐIỀN M2: quy ước nhánh và commit]
+- main: lưu phiên bản ổn định của dự án.
+- feature/data: xử lý dữ liệu.
+- feature/analysis: phân tích thống kê.
+- feature/report: hoàn thiện báo cáo.
 
-**Môi trường** (phiên bản Python, tệp khoá phiên bản)
+Thông điệp commit cần mô tả rõ nội dung thay đổi.
 
-[ĐIỀN M2: môi trường]
+Ví dụ:
 
-**Từ điển dữ liệu** (vị trí và người cập nhật; xem data/data_dictionary.csv)
+- docs: update clinical question
+- data: add NHANES data dictionary
+- analysis: calculate diabetes prevalence
+- fix: correct missing data handling
 
-[ĐIỀN M2: từ điển dữ liệu]
+**Môi trường**
+
+Môi trường đề xuất:
+
+- R 4.4 hoặc phiên bản tương thích.
+- RStudio.
+- R Markdown.
+- haven.
+- dplyr.
+- tidyr.
+- ggplot2.
+- survey.
+- knitr.
+- renv.
+
+Sử dụng renv.lock để lưu phiên bản chính xác của các thư viện sau khi kiểm thử.
+
+**Từ điển dữ liệu**
+
+Lưu tại:
+
+data/data_dictionary.csv
+
+Từ điển bao gồm tên biến, mô tả, đơn vị, kiểu dữ liệu, mã phân loại và nguồn dữ liệu.
+
+Thành viên phụ trách dữ liệu cập nhật từ điển khi có thay đổi.
 
 ## Thực thi
 
-**Trình tự chạy** (lệnh và notebook theo thứ tự)
+**Trình tự chạy**
 
-[ĐIỀN M2: trình tự chạy]
+1. Tải dữ liệu NHANES từ CDC.
+2. Đọc các tệp XPT.
+3. Kiểm tra dữ liệu và ghép theo SEQN.
+4. Làm sạch và xác định quần thể nghiên cứu.
+5. Phân loại HbA1c.
+6. Tính tỷ lệ và khoảng tin cậy.
+7. Phân tích theo nhóm tuổi và giới tính.
+8. Xuất bảng biểu và báo cáo.
 
-**Hạt giống ngẫu nhiên** (mặc định 42)
+Các tệp dự kiến:
 
-[ĐIỀN M2: hạt giống ngẫu nhiên]
+- notebooks/01_data_import.Rmd
+- notebooks/02_data_cleaning.Rmd
+- notebooks/03_descriptive_analysis.Rmd
+- notebooks/04_prevalence_estimation.Rmd
+- notebooks/05_sensitivity_analysis.Rmd
 
-**Kết quả chạy lại trên máy sạch** (ai chạy, ngày, kết quả, khác biệt)
+Lệnh khôi phục môi trường:
 
-[ĐIỀN M3: kết quả chạy lại trên máy sạch]
+    renv::restore()
 
-## Tiêu chí đạt
+Không sử dụng đường dẫn tuyệt đối của máy cá nhân.
 
-- Chạy lại được trên môi trường mới; nhóm từ 2 người thì do người không viết mã thực hiện.
+**Hạt giống ngẫu nhiên**
 
-## Lỗi thường gặp
+Sử dụng:
 
-- Sửa dữ liệu bằng tay ngoài mã.
-- Đường dẫn tuyệt đối trên máy cá nhân.
+    set.seed(42)
+
+Áp dụng khi thực hiện các phương pháp có thành phần ngẫu nhiên.
+
+Phân tích tỷ lệ có trọng số thông thường không yêu cầu tạo số ngẫu nhiên.
+
+**Kết quả chạy lại trên máy sạch**
+
+Trạng thái: Chưa thực hiện kiểm thử độc lập.
+
+Sau khi hoàn thiện mã phân tích, một thành viên không trực tiếp viết mã sẽ thực hiện:
+
+- Sao chép repository.
+- Khôi phục môi trường.
+- Tải dữ liệu.
+- Chạy lần lượt các notebook.
+- So sánh số lượng bản ghi và kết quả thống kê.
+- Ghi nhận lỗi và sai khác, nếu có.
+
+Kết quả kiểm thử phải được lưu kèm ngày thực hiện và tên thành viên kiểm thử.
