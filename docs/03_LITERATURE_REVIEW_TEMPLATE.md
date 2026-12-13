@@ -100,3 +100,13 @@ Dự án tập trung vào việc xây dựng một quy trình phân tích có th
 5. CDC/NCHS. Guidelines for High Quality Analyses of NHANES Data.
    https://wwwn.cdc.gov/Nchs/Nhanes/QualityAnalysesGuidelines.aspx
 
+
+## Bổ sung tài liệu đối chiếu
+
+| Nghiên cứu | Thiết kế/quần thể | Kết quả/ý nghĩa | Hạn chế |
+|---|---|---|---|
+| Ho-Pham và cs. (2017), DOI 10.1371/journal.pone.0182192 | Cắt ngang, 3.523 người từ 30 tuổi tại TP.HCM | 9,7% theo HbA1c, 6,3% theo FPG; hai xét nghiệm không nhận diện hoàn toàn cùng nhóm | Khác độ tuổi, quần thể, thiết kế so với NHANES |
+| CDC/NCHS, Variance Estimation Module | Hướng dẫn kỹ thuật NHANES | Taylor linearization và domain analysis: giữ toàn bộ mẫu có trọng số dương để tính phương sai | Không phải nghiên cứu tỷ lệ bệnh |
+
+Nguồn: https://doi.org/10.1371/journal.pone.0182192 ; https://wwwn.cdc.gov/nchs/NHANES/tutorials/VarianceEstimation.aspx . Nhóm kiểm tra lại nguồn nguyên văn và cập nhật ma trận trước nộp.
+
