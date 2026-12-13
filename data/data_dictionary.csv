@@ -1,1 +1,11 @@
-file,column,description,type,unit,valid_range
+
+file,column,description,type,unit_or_codes,source
+nhanes_cleaned.csv,SEQN,Mã đối tượng,integer,ID,DEMO_J/GHB_J
+nhanes_cleaned.csv,RIDAGEYR,Tuổi,integer,năm,DEMO_J
+nhanes_cleaned.csv,RIAGENDR,Giới tính,integer,1=Nam; 2=Nữ,DEMO_J
+nhanes_cleaned.csv,LBXGH,Chỉ số HbA1c,float,%,GHB_J
+nhanes_cleaned.csv,WTMEC2YR,Trọng số khảo sát,float,trọng số,DEMO_J
+nhanes_cleaned.csv,SDMVSTRA,Tầng khảo sát,integer,mã tầng,DEMO_J
+nhanes_cleaned.csv,SDMVPSU,Cụm khảo sát,integer,mã PSU,DEMO_J
+nhanes_cleaned.csv,Diabetes,Chỉ báo HbA1c đạt ngưỡng 6.5%,integer,0=Không; 1=Có,derived
+nhanes_cleaned.csv,HbA1c_group,Nhóm HbA1c,string,Normal; Prediabetes; Diabetes,derived
