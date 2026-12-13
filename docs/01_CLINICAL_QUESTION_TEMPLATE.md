@@ -69,6 +69,7 @@ Có thể so sánh tỷ lệ giữa các nhóm tuổi và giới tính.
 Tỷ lệ người trưởng thành từ 18 tuổi trở lên có chỉ số HbA1c ≥ 6,5% trong quần thể dân sự không sống trong các cơ sở tập trung tại Hoa Kỳ, dựa trên dữ liệu NHANES 2017–2018, là bao nhiêu và khoảng tin cậy 95% của tỷ lệ này như thế nào?
 
 **Câu hỏi nghiên cứu phụ**
+
 Tỷ lệ đạt ngưỡng HbA1c ≥ 6,5% có khác biệt theo nhóm tuổi, giới tính và chỉ số khối cơ thể BMI hay không?
 
 ## Giả thuyết và tác động
@@ -76,6 +77,7 @@ Tỷ lệ đạt ngưỡng HbA1c ≥ 6,5% có khác biệt theo nhóm tuổi, gi
 **Giả thuyết thống kê**
 - H0: Tỷ lệ đạt ngưỡng HbA1c ≥ 6,5% bằng nhau giữa các nhóm của từng biến phân nhóm.
 - Ha: Có ít nhất một nhóm có tỷ lệ khác biệt.
+
 Mục tiêu chính là ước lượng tỷ lệ, không bắt buộc đặt giả thuyết kiểm định. Các giả thuyết trên áp dụng riêng cho phân tích phụ.
 
 **Giả thuyết H0 và Ha**
