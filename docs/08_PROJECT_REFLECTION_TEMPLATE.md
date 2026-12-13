@@ -82,3 +82,8 @@ Thông qua nghiên cứu, nhóm có thể củng cố kiến thức về:
 - Trình bày và diễn giải kết quả.
 - Khả năng tái lập nghiên cứu.
 - Đạo đức và liêm chính khoa học.
+
+## Phát hiện từ rà soát repository
+
+Đã phát hiện mâu thuẫn mốc tuổi 18/20, phương án R so với notebook Python trống, định dạng manifest/claim/prompt không phù hợp công cụ kiểm tra và thiếu đường dẫn chứng cứ. Bản đề xuất sửa thống nhất ≥18, bổ sung mã Python, sửa cấu trúc file. Nhóm cần chạy trên dữ liệu CDC và kiểm tra chéo trước khi ghi nhận đã khắc phục thành công.
+
