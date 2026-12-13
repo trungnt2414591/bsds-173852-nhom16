@@ -1,70 +1,120 @@
+
 # 02. Kiểm toán dữ liệu
 
-> Ví dụ đã điền: [02_DATA_AUDIT_TEMPLATE.md](https://github.com/fossbk-spec/bsds-project-template/blob/example/docs/02_DATA_AUDIT_TEMPLATE.md)
-
-| Mục đích | Đánh giá nguồn gốc, quyền sử dụng và chất lượng trước khi phân tích |
+| Nội dung | Thông tin |
 |---|---|
 | Chuẩn đầu ra | CLO2 |
-| Hạn | M2 (tuần 8) |
-
-Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Không áp dụng — <lý do>`.
+| Nguồn dữ liệu | CDC/NCHS – NHANES 2017–2018 |
+| Loại dữ liệu | Dữ liệu thứ cấp công khai |
 
 ## Danh mục và nguồn gốc
 
-**Danh mục dữ liệu** (tệp, định dạng, dung lượng, số bản ghi, số biến)
+**Danh mục dữ liệu**
 
-[ĐIỀN M2: danh mục dữ liệu]
+| Tệp | Nội dung | Định dạng |
+|---|---|---|
+| GHB_J.xpt | Kết quả xét nghiệm HbA1c | XPT |
+| DEMO_J.xpt | Thông tin nhân khẩu học và thiết kế khảo sát | XPT |
+| DIQ_J.xpt | Thông tin tiền sử đái tháo đường, nếu sử dụng | XPT |
 
-**Nguồn gốc** (nơi thu thập, thời gian, cách lấy)
+Tệp GHB_J có 6.401 bản ghi và 2 biến chính, dung lượng khoảng 101,1 KB.
 
-[ĐIỀN M2: nguồn gốc]
+Tệp DEMO_J có dung lượng khoảng 3,3 MB.
 
-**Giấy phép và quyền phân phối lại** (giấy phép, DUA; khai cả trong data/manifest.yml)
+**Nguồn gốc**
 
-[ĐIỀN M2: giấy phép và quyền phân phối lại]
+Dữ liệu được thu thập trong chương trình National Health and Nutrition Examination Survey (NHANES), do CDC/NCHS Hoa Kỳ thực hiện.
 
-**Tình trạng ẩn danh** (đã loại định danh nào, ai xác nhận)
+Chu kỳ đề xuất: 2017–2018.
 
-[ĐIỀN M2: tình trạng ẩn danh]
+Nguồn:
+
+- https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GHB_J.htm
+- https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.htm
+
+**Giấy phép và quyền phân phối lại**
+
+Sử dụng bộ dữ liệu công khai theo điều kiện của CDC/NCHS. Không tìm cách nhận diện người tham gia. Ghi nhận nguồn và điều kiện sử dụng trong data/manifest.yml.
+
+**Tình trạng ẩn danh**
+
+Dữ liệu công khai không chứa tên hoặc địa chỉ trực tiếp của người tham gia. Biến SEQN là mã liên kết bản ghi giữa các tệp.
+
+Không thực hiện tái định danh.
 
 ## FAIR
 
-**Findable** (định danh, DOI, mô tả)
+**Findable**
 
-[ĐIỀN M2: findable]
+Dữ liệu được định danh bằng tên bộ khảo sát, chu kỳ và mã tệp.
 
-**Accessible** (cách truy cập, điều kiện)
+**Accessible**
 
-[ĐIỀN M2: accessible]
+Có thể truy cập và tải từ trang chính thức của CDC/NCHS.
 
-**Interoperable** (định dạng mở, đơn vị, từ điển biến)
+**Interoperable**
 
-[ĐIỀN M2: interoperable]
+Dữ liệu gốc ở định dạng SAS Transport (XPT), có thể chuyển sang CSV bằng mã phân tích.
 
-**Reusable** (siêu dữ liệu, điều kiện tái sử dụng)
+| Biến | Ý nghĩa | Đơn vị |
+|---|---|---|
+| SEQN | Mã người tham gia | Mã số |
+| LBXGH | HbA1c | % |
+| RIDAGEYR | Tuổi | Năm |
+| RIAGENDR | Giới tính | Mã phân loại |
+| RIDEXPRG | Tình trạng mang thai | Mã phân loại |
+| WTMEC2YR | Trọng số khảo sát MEC | Số thực |
+| SDMVSTRA | Tầng lấy mẫu | Mã số |
+| SDMVPSU | Đơn vị lấy mẫu sơ cấp | Mã số |
 
-[ĐIỀN M2: reusable]
+**Reusable**
+
+Lưu đường dẫn nguồn, từ điển dữ liệu, quy tắc xử lý và mã phân tích để người khác có thể tái lập nghiên cứu.
 
 ## Chất lượng
 
-**Dữ liệu thiếu** (tỷ lệ theo biến, cơ chế MCAR, MAR, MNAR và căn cứ)
+**Dữ liệu thiếu**
 
-[ĐIỀN M2: dữ liệu thiếu]
+Theo tài liệu CDC, tệp GHB_J gồm:
 
-**Ngoại lai và lỗi thiết bị** (cách phát hiện và quyết định xử lý)
+| Trạng thái | Số bản ghi | Tỷ lệ |
+|---|---:|---:|
+| Có kết quả HbA1c | 6045 | 94,44% |
+| Thiếu HbA1c | 356 | 5,56% |
+| Tổng | 6401 | 100% |
 
-[ĐIỀN M2: ngoại lai và lỗi thiết bị]
+Đây là thống kê của tệp gốc, chưa phải cỡ mẫu cuối cùng của nghiên cứu.
 
-**Nhật ký làm sạch** (mỗi quy tắc, số bản ghi bị ảnh hưởng)
+Cần đánh giá dữ liệu thiếu theo tuổi và giới tính. Chưa đủ căn cứ để kết luận cơ chế MCAR, MAR hay MNAR.
 
-[ĐIỀN M3: nhật ký làm sạch]
+Không tự động thay giá trị HbA1c thiếu bằng giá trị trung bình.
 
-## Tiêu chí đạt
+**Ngoại lai và lỗi thiết bị**
 
-- Mọi quyết định làm sạch truy vết được tới mã.
-- Từ điển dữ liệu khớp tên cột.
+Khoảng HbA1c ghi nhận trong tệp gốc: 3,8–16,2%.
 
-## Lỗi thường gặp
+Kiểm tra:
 
-- Xoá ngoại lai không ghi lý do.
-- Coi dữ liệu tải được là dữ liệu được phép phân phối lại.
+- Giá trị không hợp lệ.
+- Bản ghi trùng lặp.
+- Sai kiểu dữ liệu.
+- Sai lệch khi ghép tệp.
+- Giá trị bất thường so với tài liệu nguồn.
+
+Không loại bỏ giá trị HbA1c cao chỉ vì là ngoại lai thống kê.
+
+**Nhật ký làm sạch**
+
+| Bước | Quy tắc | Số bản ghi ảnh hưởng |
+|---|---|---|
+| 1 | Đọc dữ liệu gốc | 6401 bản ghi GHB_J |
+| 2 | Kiểm tra mã SEQN | Chờ thực thi |
+| 3 | Ghép dữ liệu nhân khẩu học | Chờ thực thi |
+| 4 | Giới hạn tuổi từ 20 trở lên | Chờ thực thi |
+| 5 | Loại trường hợp mang thai đã xác định | Chờ thực thi |
+| 6 | Loại dữ liệu thiếu HbA1c | Chờ thực thi |
+| 7 | Kiểm tra trọng số khảo sát | Chờ thực thi |
+| 8 | Tạo biến phân loại HbA1c | Chờ thực thi |
+
+Số bản ghi sau mỗi bước phải được xuất tự động từ mã phân tích.
+
