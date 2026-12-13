@@ -1,58 +1,168 @@
-# 05. Kế hoạch phân tích thống kê (SAP)
 
-> Ví dụ đã điền: [05_STATISTICAL_ANALYSIS_PLAN.md](https://github.com/fossbk-spec/bsds-project-template/blob/example/docs/05_STATISTICAL_ANALYSIS_PLAN.md)
+# 05. Kế hoạch phân tích thống kê
 
-| Mục đích | Định trước phân tích để tránh p-hacking |
-|---|---|
-| Chuẩn đầu ra | CLO3, CLO4, CLO5 |
-| Hạn | M2 (tuần 8), **trước** phân tích chính thức; thay đổi ghi ở M3 |
+## 1. Thiết kế nghiên cứu
 
-Thay mỗi `[ĐIỀN ...]` bằng nội dung. Mục không áp dụng ghi `Không áp dụng — <lý do>`.
+Nghiên cứu cắt ngang, sử dụng dữ liệu thứ cấp NHANES.
 
-## Biến và phương pháp
+Đối tượng: Người trưởng thành từ 20 tuổi trở lên có kết quả HbA1c hợp lệ.
 
-**Biến kết cục** (tên cột, kiểu, đơn vị)
+## 2. Mục tiêu phân tích
 
-[ĐIỀN M2: biến kết cục]
+### Mục tiêu chính
 
-**Biến giải thích và gây nhiễu** (lý do chọn)
+Ước lượng tỷ lệ người có HbA1c từ 6,5% trở lên và khoảng tin cậy 95%.
 
-[ĐIỀN M2: biến giải thích và gây nhiễu]
+### Mục tiêu phụ
 
-**Phương pháp chính** (kiểm định hoặc mô hình, cỡ hiệu ứng, khoảng tin cậy)
+- Ước lượng tỷ lệ tiền đái tháo đường theo HbA1c.
+- Mô tả phân bố HbA1c.
+- So sánh tỷ lệ giữa các nhóm tuổi và giới tính.
+- Đánh giá ảnh hưởng của trọng số khảo sát.
 
-[ĐIỀN M2: phương pháp chính]
+## 3. Xác định biến
 
-**Giả định và cách kiểm tra** (độc lập, phân phối, phương sai, tỷ lệ nguy cơ)
+| Biến | Vai trò | Kiểu dữ liệu |
+|---|---|---|
+| HbA1c | Biến xét nghiệm | Định lượng liên tục |
+| Diabetes_HbA1c | Biến kết cục | Nhị phân |
+| Age | Biến phân nhóm | Định lượng |
+| Age_group | Biến phân nhóm | Định tính |
+| Gender | Biến phân nhóm | Định tính |
+| WTMEC2YR | Trọng số | Định lượng |
+| SDMVSTRA | Tầng lấy mẫu | Phân loại |
+| SDMVPSU | Cụm lấy mẫu | Phân loại |
 
-[ĐIỀN M2: giả định và cách kiểm tra]
+Quy ước:
 
-## Cỡ mẫu và dự phòng
+- Diabetes_HbA1c = 1 nếu HbA1c ≥ 6,5%.
+- Diabetes_HbA1c = 0 nếu HbA1c < 6,5%.
 
-**Cỡ mẫu và lực kiểm định** (alpha, lực, cỡ hiệu ứng và nguồn; hoặc độ rộng khoảng tin cậy mục tiêu)
+Nhóm tuổi:
 
-[ĐIỀN M2: cỡ mẫu và lực kiểm định]
+- 20–39 tuổi.
+- 40–59 tuổi.
+- Từ 60 tuổi trở lên.
 
-**Phân tích thay thế và độ nhạy** (phương án khi vi phạm giả định)
+## 4. Xử lý dữ liệu
 
-[ĐIỀN M2: phân tích thay thế và độ nhạy]
+- Kiểm tra trùng lặp theo SEQN.
+- Ghép dữ liệu xét nghiệm và nhân khẩu học.
+- Kiểm tra giá trị thiếu.
+- Áp dụng tiêu chí lựa chọn và loại trừ.
+- Không thay thế HbA1c thiếu bằng giá trị trung bình.
+- Không loại ngoại lai nếu chưa có căn cứ.
+- Ghi lại số bản ghi sau mỗi bước.
 
-**Đa so sánh** (cách kiểm soát)
+## 5. Thống kê mô tả
 
-[ĐIỀN M2: đa so sánh]
+Đối với biến định lượng:
 
-## Thay đổi so với kế hoạch
+- Trung bình.
+- Độ lệch chuẩn.
+- Trung vị.
+- Khoảng tứ phân vị.
+- Giá trị nhỏ nhất và lớn nhất.
 
-**Thay đổi và lý do** (ngày, nội dung, lý do; không sửa đè kế hoạch cũ)
+Đối với biến định tính:
 
-[ĐIỀN M3: thay đổi và lý do]
+- Tần số.
+- Tỷ lệ phần trăm.
 
-## Tiêu chí đạt
+## 6. Ước lượng tỷ lệ trong mẫu
 
-- Phương pháp khớp thiết kế và kiểu dữ liệu.
-- Thay đổi sau M2 được ghi riêng.
+Tỷ lệ không trọng số:
 
-## Lỗi thường gặp
+    p_hat = x / n
 
-- Chọn kiểm định sau khi xem p-value.
-- Tính lực kiểm định hậu nghiệm từ chính kết quả.
+Trong đó:
+
+- x: số đối tượng có HbA1c ≥ 6,5%.
+- n: tổng số đối tượng hợp lệ.
+
+Tỷ lệ phần trăm:
+
+    P = (x / n) × 100%
+
+Sai số chuẩn theo giả định lấy mẫu ngẫu nhiên đơn:
+
+    SE = sqrt[p_hat × (1 - p_hat) / n]
+
+Khoảng tin cậy Wald minh họa:
+
+    CI95% = p_hat ± 1,96 × SE
+
+Ưu tiên khoảng tin cậy Wilson khi mô tả tỷ lệ không trọng số.
+
+Các công thức này không được sử dụng thay cho phương pháp khảo sát phức tạp khi suy rộng NHANES.
+
+## 7. Ước lượng tỷ lệ có trọng số
+
+Công thức:
+
+    p_weighted = sum(w_i × y_i) / sum(w_i)
+
+Trong đó:
+
+- w_i: trọng số của đối tượng thứ i.
+- y_i: biến phân loại HbA1c, nhận giá trị 0 hoặc 1.
+
+Sử dụng:
+
+- WTMEC2YR: trọng số khảo sát.
+- SDMVSTRA: tầng lấy mẫu.
+- SDMVPSU: cụm lấy mẫu.
+
+Sử dụng thư viện survey trong R để xây dựng thiết kế khảo sát và tính tỷ lệ.
+
+Khoảng tin cậy 95% được tính bằng phương pháp phù hợp với thiết kế khảo sát phức tạp, có xét đến tầng, cụm và bậc tự do.
+
+## 8. Phân tích so sánh
+
+So sánh tỷ lệ theo:
+
+- Nhóm tuổi.
+- Giới tính.
+
+Sử dụng kiểm định Rao–Scott khi phù hợp với thiết kế khảo sát.
+
+Mức ý nghĩa thống kê: alpha = 0,05.
+
+Các phân tích phụ có tính chất thăm dò và không được diễn giải như bằng chứng nhân quả.
+
+## 9. Phân tích độ nhạy
+
+- So sánh kết quả có trọng số và không trọng số.
+- Đánh giá ảnh hưởng của dữ liệu thiếu.
+- So sánh định nghĩa HbA1c đơn thuần với định nghĩa kết hợp tiền sử bệnh nếu có dữ liệu phù hợp.
+
+## 10. Trình bày kết quả
+
+Bảng kết quả chính:
+
+| Phân nhóm | Cỡ mẫu | Số trường hợp | Tỷ lệ có trọng số | KTC 95% |
+|---|---:|---:|---:|---|
+| Toàn bộ | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| Nam | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| Nữ | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| 20–39 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| 40–59 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+| ≥ 60 tuổi | Chờ phân tích | Chờ phân tích | Chờ phân tích | Chờ phân tích |
+
+Biểu đồ:
+
+- Histogram phân bố HbA1c.
+- Biểu đồ tỷ lệ ba nhóm HbA1c.
+- Biểu đồ tỷ lệ theo tuổi.
+- Biểu đồ tỷ lệ theo giới tính.
+- Forest plot trình bày tỷ lệ và KTC 95%.
+
+## 11. Phần mềm
+
+R, R Markdown, survey, dplyr và ggplot2.
+
+## 12. Nguyên tắc diễn giải
+
+Kết quả phản ánh tỷ lệ đạt ngưỡng HbA1c trong quần thể nghiên cứu.
+
+Không sử dụng kết quả như chẩn đoán xác định cho từng cá nhân hoặc kết luận về tỷ lệ đái tháo đường tại Việt Nam.
