@@ -111,10 +111,13 @@ Không loại bỏ giá trị HbA1c cao chỉ vì là ngoại lai thống kê.
 | 2 | Kiểm tra mã SEQN | Chờ thực thi |
 | 3 | Ghép dữ liệu nhân khẩu học | Chờ thực thi |
 | 4 | Giới hạn tuổi từ 20 trở lên | Chờ thực thi |
-| 5 | Loại trường hợp mang thai đã xác định | Chờ thực thi |
+| 5 | Giữ thai kỳ trong mẫu chính; loại thai kỳ xác định ở phân tích độ nhạy | Chờ thực thi |
 | 6 | Loại dữ liệu thiếu HbA1c | Chờ thực thi |
 | 7 | Kiểm tra trọng số khảo sát | Chờ thực thi |
 | 8 | Tạo biến phân loại HbA1c | Chờ thực thi |
 
 Số bản ghi sau mỗi bước phải được xuất tự động từ mã phân tích.
 
+## Bổ sung kiểm toán thực thi
+
+Thêm BMX_J (BMI) và DIQ_J (tiền sử bệnh): https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.htm ; https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DIQ_J.htm . Script xuất inventory.csv (số dòng/cột, byte, SHA256, SEQN trùng), sample_flow.csv (từng bước lọc), missing_hba1c.csv (theo tuổi/giới), missing_variables.csv tại reports/tables/. GHB_J thiếu 356/6401 là mẫu số tệp gốc, không được đồng nhất với thiếu ở người trưởng thành sau ghép DEMO. Kết quả thực thi chưa có, không điền số chưa kiểm chứng.
