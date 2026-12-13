@@ -26,20 +26,7 @@ Ví dụ:
 
 **Môi trường**
 
-Môi trường đề xuất:
-
-- R 4.4 hoặc phiên bản tương thích.
-- RStudio.
-- R Markdown.
-- haven.
-- dplyr.
-- tidyr.
-- ggplot2.
-- survey.
-- knitr.
-- renv.
-
-Sử dụng renv.lock để lưu phiên bản chính xác của các thư viện sau khi kiểm thử.
+Python 3.12, Jupyter, pandas, numpy, scipy, statsmodels, matplotlib. Phiên bản thư viện trực tiếp ghi tại requirements.txt; lưu `pip freeze` sau khi chạy thành công trên môi trường sạch. Thay thế phương án R ban đầu để tương thích run.py. Cần đối chiếu ước lượng Taylor với R survey trước khi nộp.
 
 **Từ điển dữ liệu**
 
@@ -64,17 +51,7 @@ Thành viên phụ trách dữ liệu cập nhật từ điển khi có thay đ�
 7. Phân tích theo nhóm tuổi và giới tính.
 8. Xuất bảng biểu và báo cáo.
 
-Các tệp dự kiến:
-
-- notebooks/01_data_import.Rmd
-- notebooks/02_data_cleaning.Rmd
-- notebooks/03_descriptive_analysis.Rmd
-- notebooks/04_prevalence_estimation.Rmd
-- notebooks/05_sensitivity_analysis.Rmd
-
-Lệnh khôi phục môi trường:
-
-    renv::restore()
+Các tệp thực thi: data/scripts/01_download_data.py, data/scripts/02_clean_data.py, notebooks/01_cleaning.ipynb, 02_eda.ipynb, 03_inference.ipynb và src/hba_analysis.py. Từ thư mục gốc chạy `python run.py setup`, `python run.py data`, `python run.py analysis`. Kết quả tại reports/tables và reports/figures. Giữ thiết kế MEC đầy đủ để tính phương sai miền.
 
 Không sử dụng đường dẫn tuyệt đối của máy cá nhân.
 
@@ -82,7 +59,7 @@ Không sử dụng đường dẫn tuyệt đối của máy cá nhân.
 
 Sử dụng:
 
-    set.seed(42)
+    np.random.default_rng(42)
 
 Áp dụng khi thực hiện các phương pháp có thành phần ngẫu nhiên.
 
@@ -102,3 +79,4 @@ Sau khi hoàn thiện mã phân tích, một thành viên không trực tiếp v
 - Ghi nhận lỗi và sai khác, nếu có.
 
 Kết quả kiểm thử phải được lưu kèm ngày thực hiện và tên thành viên kiểm thử.
+
