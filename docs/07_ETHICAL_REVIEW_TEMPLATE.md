@@ -85,3 +85,6 @@ Việc xác định và điều trị đái tháo đường phải được th�
 - Trích dẫn đầy đủ nguồn tài liệu.
 - Khai báo việc sử dụng công cụ AI.
 - Chịu trách nhiệm về nội dung nghiên cứu.
+
+**Bổ sung:** RIDEXPRG công khai giới hạn nữ 20–44 tuổi; không đồng nhất thiếu với không mang thai. Phân nhóm có ít ca (slide báo nhóm BMI thấp chỉ 1 ca) cần cảnh báo độ bất định; không diễn giải nhân quả hay đưa ra quyết định lâm sàng. Chỉ công bố số liệu tổng hợp; không tái định danh.
+
